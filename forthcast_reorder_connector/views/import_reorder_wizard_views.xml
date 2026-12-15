@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_forthcast_reorder_import_wizard_form" model="ir.ui.view">
+        <field name="name">forthcast.reorder.import.wizard.form</field>
+        <field name="model">forthcast.reorder.import.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Import Forthcast Reorder Recommendations">
+                <group>
+                    <field name="file_data" filename="file_name"/>
+                    <field name="file_name" invisible="1"/>
+                    <field name="default_vendor_id"/>
+                </group>
+                <footer>
+                    <button name="action_create_draft_pos" string="Create Draft POs" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_forthcast_reorder_import_wizard" model="ir.actions.act_window">
+        <field name="name">Import Forthcast Reorder</field>
+        <field name="res_model">forthcast.reorder.import.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem
+        id="menu_forthcast_reorder_import"
+        name="Import Forthcast Reorder"
+        parent="purchase.menu_procurement_management"
+        action="action_forthcast_reorder_import_wizard"
+        sequence="90"
+    />
+</odoo>
